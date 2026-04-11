@@ -169,5 +169,23 @@ RSpec.describe "Employees", type: :request do
         expect(response).to redirect_to(employees_path)
       end
     end
+
+    context "when employee does not exist" do
+      it 'redirects to employees path with alert' do
+        delete employee_path(999), params: { id: 999 }
+        expect(flash[:alert]).to eq("Employee not found.")
+      end
+    end
+
+    context "when fails" do
+      let!(:employee) { create(:employee) }
+
+      it "redirects to the employees index" do
+        allow_any_instance_of(Employee).to receive(:destroy).and_return(false)
+
+        delete employee_path(employee), params: { id: employee.id }
+        expect(response).to redirect_to(employees_path)
+      end
+    end
   end
 end
