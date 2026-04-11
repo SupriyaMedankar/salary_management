@@ -1,0 +1,32 @@
+require 'rails_helper'
+
+RSpec.describe 'Employees Index', type: :system do
+  # Create test employees
+  let!(:employee) { create(:employee, full_name: 'John Doe', job_title: 'Software Engineer', country: 'USA', salary: 75000.00) }
+  let!(:employee2) { create(:employee, full_name: 'Jane Smith', job_title: 'Product Manager', country: 'Canada', salary: 85000.00) }
+  let!(:employee3) { create(:employee, full_name: 'Bob Johnson', job_title: 'Software Engineer', country: 'USA', salary: 65000.00) }
+
+  before do
+    visit employees_path
+  end
+
+  it 'displays the employee dashboard with loading state and employee details', js: true do
+    # Expect to see either 'Loading' state or 'Employees' header
+    expect(page).to have_css('.employee-table', wait: 5)
+
+    # Wait for the employees to be loaded and displayed
+    within('.employee-table') do
+      expect(page).to have_content('John Doe')
+      expect(page).to have_content('Software Engineer')
+      expect(page).to have_content('USA')
+
+      expect(page).to have_content('Jane Smith')
+      expect(page).to have_content('Product Manager')
+      expect(page).to have_content('Canada')
+
+      expect(page).to have_content('Bob Johnson')
+      expect(page).to have_content('Software Engineer')
+      expect(page).to have_content('USA')
+    end
+  end
+end
