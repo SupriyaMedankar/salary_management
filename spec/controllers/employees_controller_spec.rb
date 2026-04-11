@@ -153,4 +153,16 @@ RSpec.describe "Employees", type: :request do
       end
     end
   end
+
+  describe "DELETE /destroy" do
+    context "when employee present" do
+      let!(:employee) { create(:employee) }
+
+      it "removes the employee from the database" do
+        expect {
+          delete employee_path(employee), params: { id: employee.id }
+        }.to change(Employee, :count).by(-1)
+      end
+    end
+  end
 end
