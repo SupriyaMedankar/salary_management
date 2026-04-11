@@ -129,9 +129,9 @@ RSpec.describe "Employees", type: :request do
   end
 
   describe "PATCH /update" do
-    context 'when employee exist' do
-      let!(:employee) { create(:employee) }
+    let!(:employee) { create(:employee) }
 
+    context 'when employee exist' do
       it "updates the employee" do
         patch employee_path(employee), params: { employee: { full_name: 'John Updated' } }
         expect(employee.reload.full_name).to eq('John Updated')

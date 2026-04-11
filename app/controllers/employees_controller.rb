@@ -61,6 +61,16 @@ class EmployeesController < ApplicationController
   def update
     if @employee.update(employee_params)
       redirect_to employees_path, notice: "Employee was successfully updated.", status: :see_other
+    else
+      @props = {
+        employee: @employee,
+        options: {
+          countries: Employee::COUNTRIES,
+          jobTitles: Employee::JOB_TITLES
+        }
+      }
+
+      render :edit, status: :unprocessable_entity
     end
   end
 
