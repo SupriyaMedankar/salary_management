@@ -17,5 +17,14 @@ RSpec.describe "SalaryInsights", type: :request do
       expect(canada_stats.total_count).to eq(2)
       expect(canada_stats.salary_spread).to eq(117.65) # (185000 - 85000) / 85000 * 100
     end
+
+    it "assigns @job_insights with correct aggregations" do
+      # Find the India stats in the assigned variable
+      get salary_insights_path
+
+      canada_stats = assigns(:job_insights).find { |s| s.country == "Canada" }
+      expect(canada_stats.job_title).to eq('Product Manager')
+      expect(canada_stats.avg_salary.to_f).to eq(135000.0)
+    end
   end
 end
