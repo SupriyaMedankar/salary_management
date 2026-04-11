@@ -52,4 +52,14 @@ RSpec.describe 'Employees Index', type: :system do
       expect(page).to have_current_path(edit_employee_path(employee))
     end
   end
+
+  describe "Delete Link" do
+    it "has a delete button inside a form with the hidden delete method" do
+      # We look for the button inside the form that points to the employee path
+      within("form[action='/employees/#{employee.id}']") do
+        expect(page).to have_selector("input[name='_method'][value='delete']", visible: false)
+        expect(page).to have_button("Delete")
+      end
+    end
+  end
 end
