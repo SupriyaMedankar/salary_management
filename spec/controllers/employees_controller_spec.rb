@@ -102,4 +102,15 @@ RSpec.describe "Employees", type: :request do
       end
     end
   end
+
+  describe "GET /edit" do
+     context 'when employee exist' do
+      let!(:employee) { create(:employee, full_name: 'John Doe', job_title: 'Software Engineer', country: 'USA', salary: 75000.00) }
+
+      it "assigns the requested employee to @employee" do
+        get edit_employee_path(employee)
+        expect(assigns(:employee)).to eq(employee)
+      end
+    end
+  end
 end
