@@ -1,5 +1,5 @@
 class EmployeesController < ApplicationController
-  before_action :set_employee, only: %i[ edit update destroy ]
+  before_action :set_employee, only: %i[ edit update destroy show ]
 
   def index
     @employees = Employee.order(created_at: :desc).paginate(page: params[:page], per_page: 50)
@@ -81,6 +81,8 @@ class EmployeesController < ApplicationController
       redirect_to employees_path, notice: "Fail to destory"
     end
   end
+
+  def show; end
 
   private
 
