@@ -26,4 +26,18 @@ RSpec.describe SalaryInsightsQuery, type: :query do
       expect(us_insight.salary_spread).to eq(15.38)
     end
   end
+
+  describe ".by_job_title_and_country" do
+    it "returns average salary insights grouped by job title and country" do
+      insights = SalaryInsightsQuery.by_job_title_and_country
+
+      expect(insights.size).to eq ({[ "Canada", "Product Manager" ] => 1, [ "USA", "Software Engineer" ] => 2 })
+
+      software_engineer_us = insights.find { |i| i.country == "USA" && i.job_title == "Software Engineer" }
+      expect(software_engineer_us.avg_salary).to eq(70000.00)
+
+      product_manager_canada = insights.find { |i| i.country == "Canada" && i.job_title == "Product Manager" }
+      expect(product_manager_canada.avg_salary).to eq(85000.00)
+    end
+  end
 end
