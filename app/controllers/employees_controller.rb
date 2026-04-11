@@ -75,7 +75,9 @@ class EmployeesController < ApplicationController
   end
 
   def destroy
-    @employee.destroy
+    if @employee.destroy
+      redirect_to employees_path, notice: "Employee was successfully deleted.", status: :see_other
+    end
   end
 
   private
