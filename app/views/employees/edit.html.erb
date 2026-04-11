@@ -1,0 +1,13 @@
+<%= content_tag :div, "",
+  id: "employee-edit",
+  data: {
+    props: {
+      employee: @employee,
+      options: {
+        countries: @props[:options][:countries],
+        jobTitles: @props[:options][:jobTitles]
+      },
+      errors: @employee.errors.full_messages
+    }.to_json
+  }
+%>
