@@ -13,4 +13,19 @@ RSpec.describe 'SalaryInsights Index', type: :system do
     # Expect to see either 'Loading' state or 'Salary Insights' header
     expect(page).to have_css('.salary-insights-container', wait: 5)
   end
+
+  it 'displays the salary insights dashboard with loading state and insights details', js: true do
+    expect(page).to have_css('.salary-insights-container', wait: 5)
+
+    # Wait for the insights to be loaded and displayed
+    within('.salary-insights-container') do
+      # Check for Canada stats
+      expect(page).to have_content('Salary Insights')
+      expect(page).to have_content('Canada')
+      expect(page).to have_content('Average')
+      expect(page).to have_content('1,35,000')
+      expect(page).to have_content('Range (Min - Max)')
+      expect(page).to have_content('₹85,000 - ₹1,85,000')
+    end
+  end
 end
