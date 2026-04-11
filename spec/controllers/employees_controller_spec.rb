@@ -112,5 +112,12 @@ RSpec.describe "Employees", type: :request do
         expect(assigns(:employee)).to eq(employee)
       end
     end
+
+    context "when employee does not exist" do
+      it 'redirects to employees path with alert' do
+        get edit_employee_path(999)
+        expect(flash[:alert]).to eq("Employee not found.")
+      end
+    end
   end
 end
