@@ -36,6 +36,19 @@
   </head>
 
   <body>
+    <div class="max-w-6xl mx-auto px-4 mt-4">
+      <% flash.each do |type, message| %>
+        <div id="flash-<%= type %>" class="p-6 rounded-md mb-4 <%= type == 'notice' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' %>">
+          <%= message %>
+          <script>
+            setTimeout(() => {
+              const el = document.getElementById("flash-<%= type %>");
+              if (el) el.style.display = 'none';
+            }, 3000);
+          </script>
+        </div>
+      <% end %>
+    </div>
     <%= yield %>
   </body>
 </html>
