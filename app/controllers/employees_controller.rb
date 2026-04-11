@@ -16,4 +16,16 @@ class EmployeesController < ApplicationController
                                  } }
     end
   end
+
+  def new
+    @employee = Employee.new
+
+    @props = {
+      employee: @employee,
+      options: {
+        countries: Employee::COUNTRIES,
+        jobTitles: Employee::JOB_TITLES
+      }
+    }
+  end
 end
