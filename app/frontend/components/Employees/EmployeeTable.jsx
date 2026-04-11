@@ -6,6 +6,7 @@ const EmployeeTable = ({ employees, authenticity_token, loading }) => {
       <table className="w-full table-fixed leading-normal employee-table">
         <thead>
           <tr className="bg-slate-800 text-white">
+            <th className="w-1/4 px-5 py-6 text-left text-xs font-semibold uppercase tracking-wider">Emp ID</th>
             <th className="w-1/4 px-5 py-6 text-left text-xs font-semibold uppercase tracking-wider">Name</th>
             <th className="w-1/4 px-5 py-6 text-left text-xs font-semibold uppercase tracking-wider">Job Title</th>
             <th className="w-1/4 px-5 py-6 text-left text-xs font-semibold uppercase tracking-wider">Salary</th>
@@ -19,6 +20,9 @@ const EmployeeTable = ({ employees, authenticity_token, loading }) => {
               className={`${index % 2 === 0 ? 'bg-white' : 'bg-gray-50'} hover:bg-blue-50 transition-colors`}
             >
               {/* 3. Keep cell padding consistent */}
+              <td className="px-5 py-4 border-b border-gray-200 text-sm font-medium text-gray-900 truncate">
+                {employee.emp_id}
+              </td>
               <td className="px-5 py-4 border-b border-gray-200 text-sm font-medium text-gray-900 truncate">
                 <a
                   href={`/employees/${employee.id}`}

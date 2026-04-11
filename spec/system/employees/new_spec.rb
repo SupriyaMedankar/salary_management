@@ -6,6 +6,7 @@ RSpec.describe "Employee Creation", type: :system, js: true do
 
     # Verify redirection and database persistence
     expect(page).to have_content("Full Name")
+    expect(page).to have_content("Employee ID")
     expect(page).to have_content("Salary")
     expect(page).to have_content("Country")
     expect(page).to have_content("Job Title")
