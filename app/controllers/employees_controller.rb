@@ -1,5 +1,5 @@
 class EmployeesController < ApplicationController
-  before_action :set_employee, only: %i[ edit update ]
+  before_action :set_employee, only: %i[ edit update destroy ]
 
   def index
     @employees = Employee.order(created_at: :desc).paginate(page: params[:page], per_page: 50)
@@ -72,6 +72,10 @@ class EmployeesController < ApplicationController
 
       render :edit, status: :unprocessable_entity
     end
+  end
+
+  def destroy
+    @employee.destroy
   end
 
   private
