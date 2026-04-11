@@ -188,4 +188,15 @@ RSpec.describe "Employees", type: :request do
       end
     end
   end
+
+  describe "GET /show" do
+    context "when employee present" do
+      let!(:employee) { create(:employee) }
+
+      it "assigns the requested employee to @employee" do
+        get employee_path(employee)
+        expect(assigns(:employee)).to eq(employee)
+      end
+    end
+  end
 end
