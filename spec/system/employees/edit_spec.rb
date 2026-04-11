@@ -16,4 +16,12 @@ RSpec.describe "Editing Employees", type: :system, js: true do
     expect(page).to have_content("Salary")
     expect(page).to have_content("Update Employee")
   end
+
+  it 'has click functionality for update employee button' do
+    # Click the update employee button
+    click_on "Update Employee"
+
+    # Expect to be redirected back to the employees index page
+    expect(current_path).to eq(employees_path)
+  end
 end
