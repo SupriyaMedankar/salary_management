@@ -6,6 +6,7 @@ import Index from "../components/Employees/Index"
 import New from "../components/Employees/New"
 import Edit from "../components/Employees/Edit"
 import Show from "../components/Employees/Show"
+import SalaryInsights from "../components/SalaryInsights/Index"
 
 const setupReact = () => {
   // 1. Dashboard/Index logic
@@ -36,6 +37,13 @@ const setupReact = () => {
   if (showEmployeeElement) {
     const props = JSON.parse(showEmployeeElement.dataset.props || "{}")
     createRoot(showEmployeeElement).render(<Show {...props} />)
+  }
+
+  // 4. Salary Insights logic
+  const salaryInsightElement = document.getElementById("salary-insights")
+  if (salaryInsightElement) {
+    const props = JSON.parse(salaryInsightElement.dataset.props || "{}")
+    createRoot(salaryInsightElement).render(<SalaryInsights {...props} />)
   }
 }
 
