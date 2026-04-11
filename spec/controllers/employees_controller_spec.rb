@@ -74,4 +74,32 @@ RSpec.describe "Employees", type: :request do
       expect(assigns(:props)[:options]).to have_key(:jobTitles)
     end
   end
+
+  describe "POST /create" do
+    describe "with valid params" do
+      it "creates a new Employee" do
+        expect {
+          post employees_path, params: { employee: { emp_id: "EMP2021", full_name: 'John Doe', job_title: 'Software Engineer', country: 'USA', salary: 75000.00 } }
+        }.to change(Employee, :count).by(1)
+      end
+    end
+
+    describe "with invalid params" do
+      it "does not create a new Employee" do
+        expect {
+          post employees_path, params: { employee: { emp_id: "", full_name: '', job_title: 'Software Engineer', country: 'USA', salary: 75000.00 } }
+        }.to change(Employee, :count).by(0)
+      end
+
+      it "renders the new template" do
+        post employees_path, params: { employee: { emp_id: "", full_name: '', job_title: 'Software Engineer', country: 'USA', salary: 75000.00 } }
+        expect(response).to render_template(:new)
+      end
+
+      it "assigns the props to @props" do
+        post employees_path, params: { employee: { emp_id: "", full_name: '', job_title: 'Software Engineer', country: 'USA', salary: 75000.00 } }
+        expect(assigns(:props)).to be_a(Hash)
+      end
+    end
+  end
 end

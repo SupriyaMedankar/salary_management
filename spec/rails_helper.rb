@@ -11,6 +11,15 @@ require 'rspec/rails'
 # Add additional requires below this line. Rails is not loaded until this point!
 
 require 'capybara/cuprite'
+require 'simplecov'
+
+SimpleCov.start 'rails' do
+  # You can ignore specific directories here
+  add_filter '/bin/'
+  add_filter '/db/'
+  add_filter '/spec/' # or /test/
+end
+
 begin
   ActiveRecord::Migration.maintain_test_schema!
 rescue ActiveRecord::PendingMigrationError => e
