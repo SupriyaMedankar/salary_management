@@ -1,13 +1,20 @@
 {
+  "scripts": {
+    "build:js": "esbuild app/frontend/entrypoints/application.jsx --bundle --sourcemap --outfile=app/assets/builds/application.js --loader:.js=jsx",
+    "build:css": "tailwindcss -i app/frontend/entrypoints/application.css -o app/assets/builds/application.css",
+    "build": "esbuild app/frontend/entrypoints/application.jsx --bundle --sourcemap --outfile=app/assets/builds/application.js --loader:.js=jsx --conditions=style"
+  },
   "private": true,
   "type": "module",
   "devDependencies": {
+    "@tailwindcss/cli": "^4.2.2",
     "@tailwindcss/vite": "^4.2.2",
     "@vitejs/plugin-react": "^6.0.1",
     "vite": "^8.0.8",
     "vite-plugin-ruby": "^5.2.1"
   },
   "dependencies": {
+    "esbuild": "^0.28.0",
     "react": "^19.2.5",
     "react-dom": "^19.2.5"
   }

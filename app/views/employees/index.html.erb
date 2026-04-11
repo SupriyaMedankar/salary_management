@@ -1,0 +1,11 @@
+<div class="container mx-auto py-8">
+  <div id="employee-dashboard"
+       data-props="<%= {
+         initialEmployees: @employees,
+         initialPagination: {
+          current_page: @employees.current_page,
+          total_pages: @employees.total_pages
+        }
+       }.to_json %>">
+  </div>
+</div>

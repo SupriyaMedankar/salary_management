@@ -1,0 +1,51 @@
+import React from "react";
+
+const EmployeeTable = ({ employees, authenticity_token, loading }) => {
+  return(
+    <div className="bg-white shadow-md overflow-hidden border border-gray-200 rounded-lg">
+      <table className="w-full table-fixed leading-normal employee-table">
+        <thead>
+          <tr className="bg-slate-800 text-white">
+            <th className="w-1/4 px-5 py-6 text-left text-xs font-semibold uppercase tracking-wider">Name</th>
+            <th className="w-1/4 px-5 py-6 text-left text-xs font-semibold uppercase tracking-wider">Job Title</th>
+            <th className="w-1/4 px-5 py-6 text-left text-xs font-semibold uppercase tracking-wider">Salary</th>
+            <th className="w-1/4 px-5 py-6 text-left text-xs font-semibold uppercase tracking-wider">Country</th>
+          </tr>
+        </thead>
+        <tbody>
+          {employees.map((employee, index) => (
+            <tr
+              key={employee.id}
+              className={`${index % 2 === 0 ? 'bg-white' : 'bg-gray-50'} hover:bg-blue-50 transition-colors`}
+            >
+              {/* 3. Keep cell padding consistent */}
+              <td className="px-5 py-4 border-b border-gray-200 text-sm font-medium text-gray-900 truncate">
+                <a
+                  href={`/employees/${employee.id}`}
+                  className="text-blue-600 hover:text-blue-800 hover:underline transition-colors"
+                >
+                  {employee.full_name}
+                </a>
+              </td>
+              <td className="px-5 py-4 border-b border-gray-200 text-sm text-gray-700 truncate">
+                {employee.job_title}
+              </td>
+              <td className="px-5 py-4 border-b border-gray-200 text-sm">
+                <span className="inline-block px-3 py-1 bg-green-100 text-green-800 rounded-full font-bold">
+                  {typeof employee.salary === 'number'
+                    ? `$${employee.salary.toLocaleString()}`
+                    : employee.salary}
+                </span>
+              </td>
+              <td className="px-5 py-4 border-b border-gray-200 text-sm text-gray-700">
+                {employee.country}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+};
+
+export default EmployeeTable;
