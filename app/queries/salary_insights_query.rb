@@ -12,4 +12,10 @@ class SalaryInsightsQuery
             )
             .order("AVG(salary) DESC")
   end
+
+  def self.by_job_title_and_country
+    Employee.group(:country, :job_title)
+            .select("country", "job_title", "AVG(salary) as avg_salary")
+            .order("country ASC, AVG(salary) DESC")
+  end
 end
