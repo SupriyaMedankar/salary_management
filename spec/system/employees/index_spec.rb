@@ -62,4 +62,19 @@ RSpec.describe 'Employees Index', type: :system do
       end
     end
   end
+
+  describe "Show Link" do
+    it "displays the show link with the correct path" do
+      # Verify the link exists in the table
+      show_link = find("a[href='/employees/#{employee.id}']")
+      expect(show_link.text).to eq("John Doe")
+    end
+
+    it 'redirects to the show page when clicked' do
+      within("tr", text: "John Doe") do
+        click_on "John Doe"
+      end
+      expect(page).to have_current_path(employee_path(employee))
+    end
+  end
 end
