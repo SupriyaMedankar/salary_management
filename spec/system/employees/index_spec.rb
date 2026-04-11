@@ -37,4 +37,12 @@ RSpec.describe 'Employees Index', type: :system do
       expect(new_link.text).to eq("Add New")
     end
   end
+
+  describe "Edit Link" do
+    it "displays the edit link with the correct path" do
+      # Verify the link exists in the table
+      edit_link = find("a[href='/employees/#{employee.id}/edit']")
+      expect(edit_link.text).to eq("Edit")
+    end
+  end
 end
