@@ -11,6 +11,7 @@ const EmployeeTable = ({ employees, authenticity_token, loading }) => {
             <th className="w-1/4 px-5 py-6 text-left text-xs font-semibold uppercase tracking-wider">Job Title</th>
             <th className="w-1/4 px-5 py-6 text-left text-xs font-semibold uppercase tracking-wider">Salary</th>
             <th className="w-1/4 px-5 py-6 text-left text-xs font-semibold uppercase tracking-wider">Country</th>
+            <th className="w-1/4 px-5 py-6 text-left text-xs font-semibold uppercase tracking-wider">Action</th>
           </tr>
         </thead>
         <tbody>
@@ -43,6 +44,16 @@ const EmployeeTable = ({ employees, authenticity_token, loading }) => {
               </td>
               <td className="px-5 py-4 border-b border-gray-200 text-sm text-gray-700">
                 {employee.country}
+              </td>
+              <td className="px-5 py-4 border-b border-gray-200 text-sm text-right">
+                <div className="flex gap-4 items-center">
+                  <a
+                    href={`/employees/${employee.id}/edit`}
+                    className="text-green-600 hover:text-green-900 font-semibold"
+                  >
+                    Edit
+                  </a>
+                </div>
               </td>
             </tr>
           ))}
