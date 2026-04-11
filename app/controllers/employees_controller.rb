@@ -60,5 +60,7 @@ class EmployeesController < ApplicationController
 
   def set_employee
     @employee = Employee.find(params[:id])
+  rescue ActiveRecord::RecordNotFound
+    redirect_to employees_path, alert: "Employee not found."
   end
 end
