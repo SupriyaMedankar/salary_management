@@ -53,6 +53,25 @@ const EmployeeTable = ({ employees, authenticity_token, loading }) => {
                   >
                     Edit
                   </a>
+                  <form
+                    action={`/employees/${employee.id}`}
+                    method="POST"
+                    className="inline-block"
+                  >
+                    <input type="hidden" name="_method" value="delete" />
+                    <input type="hidden" name="authenticity_token" value={authenticity_token} />
+                    <button
+                      type="submit"
+                      className="text-green-600 hover:text-green-900 font-semibold"
+                      onClick={(e) => {
+                        if (!window.confirm("Are you sure you want to delete this employee?")) {
+                          e.preventDefault();
+                        }
+                      }}
+                    >
+                      Delete
+                    </button>
+                  </form>
                 </div>
               </td>
             </tr>
