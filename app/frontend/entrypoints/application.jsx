@@ -43,6 +43,7 @@ const setupReact = () => {
   const salaryInsightElement = document.getElementById("salary-insights")
   if (salaryInsightElement) {
     const props = JSON.parse(salaryInsightElement.dataset.props || "{}")
+    console.log(props)
     createRoot(salaryInsightElement).render(<SalaryInsights {...props} />)
   }
 }
