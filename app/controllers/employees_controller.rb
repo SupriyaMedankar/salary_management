@@ -1,5 +1,5 @@
 class EmployeesController < ApplicationController
-  before_action :set_employee, only: %i[ edit ]
+  before_action :set_employee, only: %i[ edit update ]
 
   def index
     @employees = Employee.order(created_at: :desc).paginate(page: params[:page], per_page: 50)
@@ -56,6 +56,12 @@ class EmployeesController < ApplicationController
         jobTitles: Employee::JOB_TITLES
       }
     }
+  end
+
+  def update
+    if @employee.update(employee_params)
+      redirect_to employees_path, notice: "Employee was successfully updated.", status: :see_other
+    end
   end
 
   private

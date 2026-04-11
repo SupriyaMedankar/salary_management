@@ -5,7 +5,8 @@ const Edit = ({ employee, options = {}, errors = [], authenticity_token }) => {
     full_name: employee.full_name || "",
     salary: employee.salary || "",
     country: employee.country || "",
-    job_title: employee.job_title || ""
+    job_title: employee.job_title || "",
+    emp_id: employee.emp_id || ""
   })
 
   const handleChange = (e) => {
