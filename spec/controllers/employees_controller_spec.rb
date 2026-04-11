@@ -163,6 +163,11 @@ RSpec.describe "Employees", type: :request do
           delete employee_path(employee), params: { id: employee.id }
         }.to change(Employee, :count).by(-1)
       end
+
+      it "returns redirects_to employees_path" do
+        delete employee_path(employee), params: { id: employee.id }
+        expect(response).to redirect_to(employees_path)
+      end
     end
   end
 end
