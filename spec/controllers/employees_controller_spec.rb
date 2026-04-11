@@ -111,6 +111,13 @@ RSpec.describe "Employees", type: :request do
         get edit_employee_path(employee)
         expect(assigns(:employee)).to eq(employee)
       end
+
+      it "assigns options for countries and job titles" do
+        get edit_employee_path(employee)
+        expect(assigns(:props)).to have_key(:options)
+        expect(assigns(:props)[:options]).to have_key(:countries)
+        expect(assigns(:props)[:options]).to have_key(:jobTitles)
+      end
     end
 
     context "when employee does not exist" do
