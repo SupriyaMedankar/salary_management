@@ -57,7 +57,13 @@ Planning:
 
 3. Impementation strategy:
   a. Start with model implementation
-    - we will have 1 model Employee with emp_id, full_name, job_title, country, salary
+    - we will have 1 model Employee with
+      emp_id: stirng,
+      full_name: string,
+      job_title: string,
+      country: string,
+      salary: decimal
+      Add index on - country and job_title
     - Validations:
       presence: emp_id, full_name, job_title, country, salary
       inclusion: country and job_title

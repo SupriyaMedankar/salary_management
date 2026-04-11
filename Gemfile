@@ -48,7 +48,9 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+end
 
+group :test do
   gem "rspec-rails", "~> 8.0"
 
   gem "factory_bot_rails"
@@ -64,6 +66,8 @@ group :development, :test do
   gem "cuprite"
 
   gem "simplecov", require: false
+
+  gem "shoulda-matchers"
 end
 
 group :development do
