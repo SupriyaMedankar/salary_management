@@ -1,4 +1,6 @@
 class EmployeesController < ApplicationController
+  before_action :set_employee, only: %i[ edit ]
+
   def index
     @employees = Employee.order(created_at: :desc).paginate(page: params[:page], per_page: 50)
 
@@ -46,9 +48,17 @@ class EmployeesController < ApplicationController
     end
   end
 
+  def edit
+
+  end
+
   private
 
   def employee_params
     params.require(:employee).permit(:emp_id, :full_name, :salary, :job_title, :country)
+  end
+
+  def set_employee
+    @employee = Employee.find(params[:id])
   end
 end
