@@ -137,5 +137,20 @@ RSpec.describe "Employees", type: :request do
         expect(employee.reload.full_name).to eq('John Updated')
       end
     end
+
+    context "when update fails" do
+      it "renders edit template when update fails" do
+        patch employee_path(employee), params: { employee: { emp_id: "" } }
+        expect(response).to render_template(:edit)
+      end
+    end
+
+
+    context "when employee does not exist" do
+      it 'redirects to employees path with alert' do
+        patch employee_path(999), params: { employee: { full_name: 'John Updated' } }
+        expect(flash[:alert]).to eq("Employee not found.")
+      end
+    end
   end
 end
