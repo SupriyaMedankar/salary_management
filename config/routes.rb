@@ -13,4 +13,5 @@ Rails.application.routes.draw do
   root "employees#index"
 
   resources :employees
+  resources :salary_insights, only: :index
 end
