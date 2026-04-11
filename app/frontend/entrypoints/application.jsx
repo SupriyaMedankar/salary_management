@@ -13,7 +13,8 @@ const setupReact = () => {
   const dashboardElement = document.getElementById("employee-dashboard")
   if (dashboardElement) {
     const props = JSON.parse(dashboardElement.dataset.props || "{}")
-    createRoot(dashboardElement).render(<Index {...props} />)
+    const token = document.querySelector('meta[name="csrf-token"]')?.content || "";
+    createRoot(dashboardElement).render(<Index {...props} authenticity_token={token} />)
   }
 
   // 2. New Employee logic
