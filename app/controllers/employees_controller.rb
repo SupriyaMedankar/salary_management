@@ -28,4 +28,27 @@ class EmployeesController < ApplicationController
       }
     }
   end
+
+  def create
+    @employee = Employee.new(employee_params)
+    @employee.save
+    if @employee.persisted?
+      redirect_to employees_path, notice: "Employee was successfully created.", status: :see_other
+    else
+      @props = {
+        employee: @employee,
+        options: {
+          countries: Employee::COUNTRIES,
+          jobTitles: Employee::JOB_TITLES
+        }
+      }
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  private
+
+  def employee_params
+    params.require(:employee).permit(:emp_id, :full_name, :salary, :job_title, :country)
+  end
 end

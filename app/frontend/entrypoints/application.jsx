@@ -17,7 +17,8 @@ const setupReact = () => {
   const newEmployeeElement = document.getElementById("employee-new")
   if (newEmployeeElement) {
     const props = JSON.parse(newEmployeeElement.dataset.props || "{}")
-    createRoot(newEmployeeElement).render(<New {...props} />)
+    const token = document.querySelector('meta[name="csrf-token"]')?.content || "";
+    createRoot(newEmployeeElement).render(<New {...props} authenticity_token={token} />)
   }
 }
 
