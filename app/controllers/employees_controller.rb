@@ -49,7 +49,13 @@ class EmployeesController < ApplicationController
   end
 
   def edit
-
+    @props = {
+      employee: @employee,
+      options: {
+        countries: Employee::COUNTRIES,
+        jobTitles: Employee::JOB_TITLES
+      }
+    }
   end
 
   private
