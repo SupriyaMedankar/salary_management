@@ -29,4 +29,12 @@ RSpec.describe 'Employees Index', type: :system do
       expect(page).to have_content('USA')
     end
   end
+
+  describe "New Link" do
+    it "displays the add employee link with the correct path" do
+      # Verify the link exists in the table
+      new_link = find("a[href='/employees/new']")
+      expect(new_link.text).to eq("Add New")
+    end
+  end
 end
