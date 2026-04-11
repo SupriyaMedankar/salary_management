@@ -77,4 +77,12 @@ RSpec.describe 'Employees Index', type: :system do
       expect(page).to have_current_path(employee_path(employee))
     end
   end
+
+  describe "Insight Link" do
+    it "displays the salary insights link with the correct path" do
+      # Verify the link exists in the table
+      salary_insights_link = find("a[href='/salary_insights']")
+      expect(salary_insights_link.text).to eq("Insights")
+    end
+  end
 end
