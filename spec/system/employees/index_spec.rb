@@ -44,5 +44,12 @@ RSpec.describe 'Employees Index', type: :system do
       edit_link = find("a[href='/employees/#{employee.id}/edit']")
       expect(edit_link.text).to eq("Edit")
     end
+
+    it "redirects to the edit page when clicked" do
+      within("tr", text: "John Doe") do
+        click_on "Edit"
+      end
+      expect(page).to have_current_path(edit_employee_path(employee))
+    end
   end
 end
