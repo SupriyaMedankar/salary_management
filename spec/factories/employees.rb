@@ -1,9 +1,9 @@
 FactoryBot.define do
   factory :employee do
-    emp_id { "MyString" }
-    full_name { "MyString" }
-    job_title { "MyString" }
-    country { "MyString" }
-    salary { "9.99" }
+    sequence(:emp_id) { |n| "EMP#{n}" }
+    sequence(:full_name) { |n| "Employee #{n}" }
+    job_title { "Software Engineer" }
+    country { "USA" }
+    salary { 10000.00 }
   end
 end

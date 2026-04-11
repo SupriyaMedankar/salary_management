@@ -28,6 +28,7 @@ RSpec.describe Employee, type: :model do
 
     context "numericality validations" do
       it { should validate_numericality_of(:salary).is_greater_than_or_equal_to(10000) }
+      it { should_not allow_value(9999).for(:salary) }
     end
   end
 end
