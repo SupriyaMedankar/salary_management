@@ -60,4 +60,18 @@ RSpec.describe "Employees", type: :request do
       end
     end
   end
+
+  describe "GET /new" do
+    it "assigns a new employee" do
+      get new_employee_path
+      expect(assigns(:employee)).to be_a_new(Employee)
+    end
+
+    it "assigns options for countries and job titles" do
+      get new_employee_path
+      expect(assigns(:props)).to have_key(:options)
+      expect(assigns(:props)[:options]).to have_key(:countries)
+      expect(assigns(:props)[:options]).to have_key(:jobTitles)
+    end
+  end
 end
