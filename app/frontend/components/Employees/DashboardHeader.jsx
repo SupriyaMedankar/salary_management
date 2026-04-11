@@ -23,6 +23,16 @@ const DashboardHeader = () => {
           </svg>
           Add New
         </a>
+
+        <a
+          href="/salary_insights"
+          className="group flex items-center gap-2 bg-white border-2 border-slate-200 text-slate-600 hover:border-blue-600 hover:text-blue-600 font-bold py-2.5 px-6 rounded-xl transition-all duration-200 shadow-sm text-sm"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+          </svg>
+          Insights
+        </a>
       </div>
     </div>
   );

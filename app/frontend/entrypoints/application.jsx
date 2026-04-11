@@ -5,6 +5,7 @@ import { createRoot } from "react-dom/client"
 import Index from "../components/Employees/Index"
 import New from "../components/Employees/New"
 import Edit from "../components/Employees/Edit"
+import Show from "../components/Employees/Show"
 
 const setupReact = () => {
   // 1. Dashboard/Index logic
@@ -28,6 +29,13 @@ const setupReact = () => {
     const props = JSON.parse(editEmployeeElement.dataset.props || "{}")
     const token = document.querySelector('meta[name="csrf-token"]')?.content || "";
     createRoot(editEmployeeElement).render(<Edit {...props} authenticity_token={token} />)
+  }
+
+  // 4. Show Employee logic
+  const showEmployeeElement = document.getElementById("employee-show")
+  if (showEmployeeElement) {
+    const props = JSON.parse(showEmployeeElement.dataset.props || "{}")
+    createRoot(showEmployeeElement).render(<Show {...props} />)
   }
 }
 
