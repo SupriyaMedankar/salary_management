@@ -1,0 +1,63 @@
+require 'rails_helper'
+
+RSpec.describe "Employees", type: :request do
+  describe "GET /index" do
+    it "returns a successful response" do
+      get employees_path
+      expect(response).to have_http_status(:success)
+    end
+
+    context 'when there are employees' do
+      let!(:employee1) { create(:employee, full_name: 'John Doe', job_title: 'Software Engineer', country: 'USA', salary: 75000.00) }
+      let!(:employee2) { create(:employee, full_name: 'Jane Smith', job_title: 'Product Manager', country: 'Canada', salary: 85000.00) }
+
+      it 'returns all employees' do
+        get employees_path
+        expect(response).to have_http_status(:ok)
+        expect(assigns(:employees).length).to eq(2)
+      end
+
+      it 'returns employees with correct attributes' do
+        get employees_path
+        expect(response).to have_http_status(:ok)
+        assigned_employee = assigns(:employees).first
+
+        expect(assigned_employee.attributes).to have_key('id')
+        expect(assigned_employee.attributes).to have_key('full_name')
+        expect(assigned_employee.attributes).to have_key('job_title')
+        expect(assigned_employee.attributes).to have_key('country')
+        expect(assigned_employee.attributes).to have_key('salary')
+        expect(assigned_employee.attributes).to have_key('created_at')
+        expect(assigned_employee.attributes).to have_key('updated_at')
+      end
+
+      it 'returns employees in the correct format' do
+        get employees_path
+        expect(response).to have_http_status(:ok)
+
+        assigned_employee = assigns(:employees).find { |e| e.full_name == 'John Doe' }
+
+        expect(assigned_employee['job_title']).to eq('Software Engineer')
+        expect(assigned_employee['country']).to eq('USA')
+        expect(assigned_employee['salary'].to_f).to eq(75000.00)
+      end
+
+      context 'pagination' do
+        before do
+          # Create additional employees to trigger pagination
+          create_list(:employee, 51)
+        end
+
+        it 'paginates employees correctly' do
+          get employees_path, params: { page: 1 }
+          expect(response).to have_http_status(:ok)
+          expect(assigns(:employees).length).to eq(50) # First page should have 50 employees
+
+          get employees_path, params: { page: 2 }
+          expect(response).to have_http_status(:ok)
+          expect(assigns(:employees).length).to eq(3) # Second page should have remaining employees
+        end
+      end
+    end
+  end
+end
