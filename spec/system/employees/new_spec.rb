@@ -37,7 +37,7 @@ RSpec.describe "Employee Creation", type: :system, js: true do
     # Click the cancel button
     click_on "Add Employee"
 
-     # Verify redirection and database persistence
+    # Verify redirection and database persistence
     expect(page).to have_current_path(employees_path)
     expect(page).to have_content("Jhon Doe")
     expect(page).to have_content("Software Engineer")

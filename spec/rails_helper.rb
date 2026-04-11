@@ -46,7 +46,7 @@ RSpec.configure do |config|
   config.before(:each, type: :system) do
     # This tells Rails to use Cuprite
     driven_by :cuprite, options: {
-      window_size: [1200, 800],
+      window_size: [ 1200, 800 ],
       browser_options: { 'no-sandbox': nil } # Useful for CI environments
     }
   end
