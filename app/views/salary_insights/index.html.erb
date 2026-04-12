@@ -3,8 +3,8 @@
     id: "salary-insights",
     data: {
       props: {
-        countryStats: @salary_stat_by_country,
-        jobTitleStats: @job_insights
+        countryStats: @insights[:salary_stat_by_country],
+        jobTitleStats: @insights[:job_insights]
       }.to_json
     } %>
 </div>
