@@ -10,7 +10,7 @@ RSpec.describe SalaryInsightsLoader, type: :service do
       insights = SalaryInsightsLoader.load_all
 
       expect(insights).to be_a(Hash)
-      expect(insights.keys).to eq([:salary_stat_by_country, :job_insights])
+      expect(insights.keys).to eq([ :salary_stat_by_country, :job_insights ])
     end
 
     it 'includes salary_stat_by_country data' do
@@ -41,7 +41,7 @@ RSpec.describe SalaryInsightsLoader, type: :service do
       insights = loader.load
 
       expect(insights).to be_a(Hash)
-      expect(insights.keys).to eq([:salary_stat_by_country, :job_insights])
+      expect(insights.keys).to eq([ :salary_stat_by_country, :job_insights ])
     end
   end
 end
