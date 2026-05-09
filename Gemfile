@@ -75,7 +75,7 @@ group :development do
   gem "web-console"
 end
 
-gem "vite_rails", "~> 3.10"
+gem "vite_rails", "~> 3.11"
 
 # Pagination library for Rails
 gem "will_paginate"
